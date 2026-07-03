@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "model": "base/{env:LLM_MODEL}",
+  "provider": {
+    "base": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Base Provider",
+      "options": {
+        "baseURL": "{env:LLM_API}",
+        "apiKey": "{env:LLM_KEY}"
+      },
+      "models": {
+        "{env:LLM_MODEL}": {
+          "name": "General Model",
+          "options": {
+            "reasoningEffort": "high",
+            "textVerbosity": "low",
+            "reasoningSummary": "auto",
+            "include": ["reasoning_content"]
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "idalib-mcp": {
+      "type": "local",
+      "command": [
+        "idalib-mcp",
+        "--stdio",
+        "--max-workers",
+        "2"
+      ]
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "chrome-devtools-mcp-headless",
+        "--accept-insecure-certs",
+        "--no-performance-crux",
+        "--viewport=1440x1000",
+        "--screenshot-format=jpeg",
+        "--screenshot-quality=70"
+      ],
+      "enabled": true,
+      "timeout": 20000,
+      "environment": {
+        "CI": "1",
+        "CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS": "1",
+        "CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS": "1"
+      }
+    }
+  }
+}
